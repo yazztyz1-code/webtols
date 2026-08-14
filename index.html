@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARK WEB TOOLS — ULTIMATE 6500+</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loadingScreen">
+        <div class="loader"></div>
+        <div class="loader-text">Loading Dark Web Tools</div>
+        <div class="loader-progress" id="loaderProgress">0%</div>
+    </div>
+
+    <!-- ===== BACKGROUND ===== -->
+    <div class="bg-container">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="scrollToTop()">
+            DARK<span>WEB</span>
+            <span class="logo-version">v3.0</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a onclick="scrollToSection('products')"><i class="fas fa-shield-alt"></i> Products</a>
+            <a onclick="scrollToSection('reviews')"><i class="fas fa-star"></i> Reviews</a>
+            <a onclick="scrollToSection('cart')"><i class="fas fa-shopping-bag"></i> Cart</a>
+            <a onclick="scrollToSection('orders')"><i class="fas fa-history"></i> Orders</a>
+            <a onclick="scrollToSection('payment')"><i class="fas fa-credit-card"></i> Pay</a>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="cart-icon" onclick="scrollToSection('cart')">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </div>
+            <button class="btn-nav" id="authBtn" onclick="openModal('login')">
+                <i class="fas fa-user"></i> Login
+            </button>
+        </div>
+        <div class="mobile-btn" id="mobileBtn" onclick="toggleMobile()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE OVERLAY ===== -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <button class="close-btn" onclick="toggleMobile()"><i class="fas fa-times"></i></button>
+        <div class="mobile-logo">DARK<span>WEB</span></div>
+        <div class="mobile-item" onclick="scrollToSection('products');toggleMobile()">
+            <i class="fas fa-shield-alt"></i> Products
+        </div>
+        <div class="mobile-item" onclick="scrollToSection('reviews');toggleMobile()">
+            <i class="fas fa-star"></i> Reviews
+        </div>
+        <div class="mobile-item" onclick="scrollToSection('cart');toggleMobile()">
+            <i class="fas fa-shopping-bag"></i> Cart
+        </div>
+        <div class="mobile-item" onclick="scrollToSection('orders');toggleMobile()">
+            <i class="fas fa-history"></i> Orders
+        </div>
+        <div class="mobile-item" onclick="scrollToSection('payment');toggleMobile()">
+            <i class="fas fa-credit-card"></i> Payment
+        </div>
+        <button class="mobile-auth-btn" id="mobileAuthBtn" onclick="openModal('login');toggleMobile()">
+            <i class="fas fa-sign-in-alt"></i> Login / Register
+        </button>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- HERO SECTION -->
+    <!-- ================================================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-badge">🕸️ Premium Security Suite</div>
+        <h1>Explore The <span class="highlight">Dark Web</span> Tools</h1>
+        <p>Premium security tools trusted by <strong>10,000+</strong> professionals worldwide.</p>
+        <div class="hero-buttons">
+            <button class="btn-hero primary" onclick="scrollToSection('products')">
+                <i class="fas fa-rocket"></i> Shop Now
+            </button>
+            <button class="btn-hero secondary" onclick="scrollToSection('reviews')">
+                <i class="fas fa-star"></i> See Reviews
+            </button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="statUsers">10,847</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="statProducts">24</div>
+                <div class="stat-label">Products</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="statOnline">32</div>
+                <div class="stat-label">Online Now</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="statRevenue">$2.4M</div>
+                <div class="stat-label">Revenue</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RATING SECTION ===== -->
+    <div class="rating-section" id="ratingSection">
+        <div class="rating-big" id="averageRating">4.9</div>
+        <div class="rating-stars" id="ratingStars">★★★★★</div>
+        <div class="rating-total" id="ratingTotal">Based on 0 reviews</div>
+        <div class="rating-distribution" id="ratingDistribution"></div>
+    </div>
+
+    <!-- ===== PAYMENT SECTION ===== -->
+    <div class="payment-section" id="payment-section">
+        <div class="payment-label">💳 Payment Number</div>
+        <div class="payment-number" id="paymentNumber">783021</div>
+        <div class="payment-bank">BCA — PT DARK WEB TOOLS</div>
+        <button class="payment-copy-btn" onclick="copyPayment()">
+            <i class="fas fa-copy"></i> Copy Number
+        </button>
+        <div class="payment-qr" id="paymentQR">
+            <i class="fas fa-qrcode"></i> Scan to Pay
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PRODUCTS SECTION -->
+    <!-- ================================================================ -->
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a onclick="scrollToTop()">Home</a>
+            <span>›</span>
+            <span>Products</span>
+        </div>
+
+        <section class="section" id="products-section">
+            <div class="section-header">
+                <div class="section-sub">🛠️ Arsenal</div>
+                <h2>Premium Products</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar" id="filterBar">
+                <div class="filter-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
+                </div>
+                <select id="categoryFilter" onchange="filterProducts()">
+                    <option value="all">All Categories</option>
+                    <option value="Exploration">🕸️ Exploration</option>
+                    <option value="Security">🔐 Security</option>
+                    <option value="Privacy">👻 Privacy</option>
+                    <option value="OSINT">🕵️ OSINT</option>
+                    <option value="Crypto">⛓️ Crypto</option>
+                    <option value="AI">🤖 AI</option>
+                    <option value="Network">🌐 Network</option>
+                    <option value="Analysis">📊 Analysis</option>
+                    <option value="Monitoring">👁️ Monitoring</option>
+                </select>
+                <select id="sortFilter" onchange="filterProducts()">
+                    <option value="default">Sort by</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Rating</option>
+                    <option value="popular">Popular</option>
+                    <option value="newest">Newest</option>
+                </select>
+                <div class="filter-price">
+                    <span>Price:</span>
+                    <input type="range" id="priceRange" min="0" max="300" value="300" oninput="filterProducts()">
+                    <span id="priceDisplay">$0 - $300</span>
+                </div>
+                <label class="filter-stock">
+                    <input type="checkbox" id="stockFilter" onchange="filterProducts()">
+                    In Stock Only
+                </label>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- CART SECTION -->
+        <!-- ================================================================ -->
+        <section class="section" id="cart-section">
+            <div class="section-header">
+                <div class="section-sub">🛒 Cart</div>
+                <h2>Your Shopping Bag</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="cart-container">
+                <div id="cartItems">
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-bag"></i>
+                        <p>Your cart is empty</p>
+                        <button class="btn-cart-empty" onclick="scrollToSection('products')">
+                            Start Shopping
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Coupon Input -->
+                <div class="coupon-section">
+                    <div class="coupon-input">
+                        <input type="text" id="couponInput" placeholder="Enter coupon code...">
+                        <button onclick="applyCoupon()">Apply</button>
+                    </div>
+                    <div id="couponStatus"></div>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="cart-subtotal">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">$0.00</span>
+                    </div>
+                    <div class="cart-discount" id="cartDiscount" style="display:none;">
+                        <span>Discount</span>
+                        <span id="cartDiscountAmount">-$0.00</span>
+                    </div>
+                    <div class="cart-total">
+                        <span>Total</span>
+                        <span class="total-price" id="cartTotalPrice">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="cart-actions">
+                    <button class="btn-checkout" onclick="checkout()">
+                        <i class="fas fa-credit-card"></i> Checkout
+                    </button>
+                    <button class="btn-clear" onclick="clearCart()">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+                
+                <div class="cart-note">
+                    <i class="fas fa-info-circle"></i>
+                    Transfer to <strong>783021</strong> (BCA) after checkout
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- ORDERS SECTION -->
+        <!-- ================================================================ -->
+        <section class="section" id="orders-section">
+            <div class="section-header">
+                <div class="section-sub">📋 Orders</div>
+                <h2>Order History</h2>
+                <div class="section-line"></div>
+            </div>
+            <div id="ordersList">
+                <div class="orders-empty">
+                    <i class="fas fa-box-open"></i>
+                    <p>No orders yet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- REVIEWS SECTION -->
+        <!-- ================================================================ -->
+        <section class="section" id="comments-section">
+            <div class="section-header">
+                <div class="section-sub">⭐ Reviews</div>
+                <h2>What Users Say</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="comments-section">
+                <div class="comment-form">
+                    <h3>Write a Review</h3>
+                    <form id="commentForm" onsubmit="submitComment(event)">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Name</label>
+                            <input type="text" id="commentName" placeholder="Your name..." required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-star"></i> Rating</label>
+                            <div class="rating-select" id="ratingSelect">
+                                <button type="button" data-rating="5" class="active" onclick="selectRating(5)">⭐ 5</button>
+                                <button type="button" data-rating="4" onclick="selectRating(4)">⭐ 4</button>
+                                <button type="button" data-rating="3" onclick="selectRating(3)">⭐ 3</button>
+                                <button type="button" data-rating="2" onclick="selectRating(2)">⭐ 2</button>
+                                <button type="button" data-rating="1" onclick="selectRating(1)">⭐ 1</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Comment</label>
+                            <textarea id="commentText" placeholder="Share your experience..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Submit Review
+                        </button>
+                    </form>
+                </div>
+                <div id="commentsList">
+                    <div class="comments-loading">Loading reviews...</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">DARK<span>WEB</span></div>
+            <p>Premium Dark Web Tools — Built with by Nax</p>
+            <div class="footer-links">
+                <a onclick="scrollToSection('products')">Products</a>
+                <a onclick="scrollToSection('reviews')">Reviews</a>
+                <a onclick="scrollToSection('cart')">Cart</a>
+                <a onclick="scrollToSection('orders')">Orders</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+            <div class="footer-quote">"From small kindness, unlimited power is born."</div>
+            <div class="footer-copy">© 2026 Dark Web Tools — v3.0.0</div>
+        </div>
+    </footer>
+
+    <!-- ================================================================ -->
+    <!-- MODALS -->
+    <!-- ================================================================ -->
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h2 id="modalTitle">Welcome Back</h2>
+            <p class="modal-sub" id="modalSub">Login to your account</p>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="authUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="authPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-submit" id="authBtnSubmit">Login</button>
+            </form>
+            <div class="modal-divider">or</div>
+            <div class="modal-footer">
+                <span id="authSwitchText">Don't have an account?</span>
+                <a id="authSwitchLink" onclick="switchAuth()">Register</a>
+            </div>
+            <div class="modal-demo">Contoh: Gopal / Gopal12 </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal modal-product">
+            <button class="close-modal" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+            <div id="productDetail"></div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================================ -->
+    <script src="/main.js"></script>
+</body>
+</html>
